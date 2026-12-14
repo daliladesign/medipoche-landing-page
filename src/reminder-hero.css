@@ -18,6 +18,8 @@
 .hero-links > * { min-height: 54px; border-radius: 14px; }
 
 .phone-stage {
+  user-select: none;
+  pointer-events: none;
   position: relative;
   justify-self: center;
   width: min(290px, 100%);
@@ -47,14 +49,39 @@
   background: #fcfffd;
 }
 .phone-brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--primary-dark); }
-.phone-screen h2 { margin: 40px 0 14px; font-size: 28px; line-height: 1.1; letter-spacing: -.04em; }
-.phone-med { display: grid; gap: 4px; background: var(--gradient-soft); border-radius: 20px; padding: 16px; }
-.phone-med svg { margin-bottom: 6px; color: var(--primary); }
-.phone-med small, .phone-feedback { color: var(--muted); font-size: 13px; }
+.phone-heading {
+  margin: 86px 0 16px;
+  font: 800 28px/1.1 'Manrope', Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.phone-med {
+  display: grid;
+  gap: 8px;
+  padding: 22px 16px;
+  background: var(--gradient-soft);
+  border-radius: 20px;
+}
+.phone-med svg { color: var(--primary); }
 .phone-med strong { font-size: 18px; }
-.phone-screen label { margin: 20px 0 6px; font-size: 14px; font-weight: 650; }
-.phone-feedback { margin-top: 10px; line-height: 1.45; }
-.phone-screen button { margin-top: auto; }
+.phone-med span {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid #b5dcd1;
+  font-size: 14px;
+}
+.phone-med time {
+  color: var(--primary-dark);
+  font: 800 42px/1 'Manrope', Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.phone-screen::after {
+  content: '';
+  width: 90px;
+  height: 4px;
+  margin: auto auto 0;
+  border-radius: 4px;
+  background: var(--ink);
+}
 .phone-note {
   position: absolute;
   display: flex;
@@ -68,11 +95,10 @@
   box-shadow: 0 12px 26px -13px #123c2c66;
   font-size: 13px;
   font-weight: 700;
-  pointer-events: none;
   animation: reminder-float 6s ease-in-out infinite alternate;
 }
-.note-med { left: -24px; top: 90px; rotate: -6deg; }
-.note-time { right: -28px; bottom: 90px; rotate: 5deg; animation-delay: -3s; }
+.note-time { left: -24px; top: 109px; rotate: -6deg; }
+.note-med { right: -28px; bottom: 60px; rotate: 5deg; animation-delay: -3s; }
 @keyframes reminder-float { to { translate: 0 -8px; } }
 @media (max-width: 899px) {
   .reminder-hero { grid-template-columns: minmax(0,1fr); padding: 48px 0 76px; }
@@ -81,10 +107,11 @@
   .hero-links { justify-content: center; }
 }
 @media (max-width: 599px) {
+  .hero-copy h1 { font-size: clamp(35px, 11vw, 44px); }
   .hero-copy > p { font-size: 17px; }
   .hero-links { gap: 10px; }
-  .note-med { left: -8px; scale: .9; }
-  .note-time { right: -8px; scale: .9; }
+  .note-time { left: -8px; scale: .9; }
+  .note-med { right: -8px; scale: .9; }
 }
 @media (prefers-reduced-motion: reduce) {
   .phone-note { animation: none; }
